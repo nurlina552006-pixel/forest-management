@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Rimba — Sistem Informasi Hutan Lestari</title>
+<meta name="claude:search" content="Portal Rimba untuk mengelola hasil hutan bukan kayu (HHBK), kawasan hutan, program pelestarian, kegiatan, tugas, laporan, dan pustaka hutan. Pengguna mencatat data, mencari, melihat grafik, dan menyalin laporan CSV. Ada kalender kegiatan, peta skematis kawasan, kalkulator nilai tambah, dan favorit pustaka. Banner awal berupa pemandangan alam hutan saat pagi dengan sungai dan pegunungan. Tampilan hijau lumut dengan mode terang dan gelap, mirip dashboard sistem informasi kehutanan.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2ec;--card:#fbfdfa;--ink:#14281d;--mut:#5b6e61;--line:#d3ddd1;--pri:#1f5a3a;--onpri:#fff;--acc:#c98a12;--soft:#dfe9dd;--bad:#a8402c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a14;--card:#16251c;--ink:#e6efe6;--mut:#93a89a;--line:#26382c;--pri:#6fbf8a;--onpri:#0f1a14;--acc:#e5b04a;--soft:#1d3125;--bad:#e07a62;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a14;--card:#16251c;--ink:#e6efe6;--mut:#93a89a;--line:#26382c;--pri:#6fbf8a;--onpri:#0f1a14;--acc:#e5b04a;--soft:#1d3125;--bad:#e07a62;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Instrument Sans",system-ui,sans-serif;display:flex;min-height:100vh}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;margin:0;line-height:1.15}
+h1{font-size:2rem}h2{font-size:1.45rem}h3{font-size:1.1rem}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+aside{width:236px;flex:none;background:var(--card);border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{font:700 1.6rem Newsreader,serif;color:var(--pri);padding:0 10px}.logo small{display:block;font:500 .72rem "Instrument Sans";color:var(--mut)}
+aside p{margin:18px 10px 6px;font-size:.75rem;color:var(--mut)}
+nav a{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none}
+nav a:hover{background:var(--soft)}nav a.on{background:var(--pri);color:var(--onpri)}
+.new{background:var(--acc);color:#1b1200;border-radius:99px;font-size:.68rem;padding:0 7px;font-weight:600}
+main{flex:1;min-width:0;padding:20px 28px 60px;max-width:1180px}
+.top{display:flex;gap:12px;align-items:center;margin-bottom:22px;position:relative}
+.top input{flex:1;padding:9px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+#res{position:absolute;top:46px;left:0;right:0;background:var(--card);border:1px solid var(--line);border-radius:12px;z-index:5;max-height:320px;overflow:auto}
+#res a{display:block;padding:9px 14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}#res a:hover{background:var(--soft)}#res small{color:var(--mut)}
+.btn{background:var(--pri);color:var(--onpri);border:0;border-radius:8px;padding:8px 14px;font-weight:600}
+.btn.g{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.s{padding:4px 9px;font-size:.82rem}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}.hd p{margin:4px 0 0;color:var(--mut)}
+.note{background:var(--soft);border-radius:10px;padding:9px 14px;margin-bottom:18px;font-size:.88rem}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;border-radius:18px;overflow:hidden;background:var(--pri);color:var(--onpri);margin-bottom:22px}
+.hero>div{padding:34px}.hero h2{font-size:2.3rem;margin-bottom:10px}.hero p{opacity:.9;max-width:34ch}.hero svg{width:100%;height:100%;min-height:200px;display:block}
+.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat b{display:block;font:700 2rem Newsreader,serif;color:var(--pri)}.stat span{color:var(--mut);font-size:.85rem}
+.bars{display:flex;gap:6px;align-items:end;height:150px;margin-top:12px}.bars div{flex:1;text-align:center;font-size:.68rem;color:var(--mut);display:flex;flex-direction:column;justify-content:end;height:100%}.bars i{display:block;background:var(--pri);border-radius:4px 4px 0 0;min-height:2px}
+.donut{width:130px;height:130px;border-radius:50%;flex:none;-webkit-mask:radial-gradient(circle 38px,transparent 97%,#000 100%);mask:radial-gradient(circle 38px,transparent 97%,#000 100%)}
+.lg{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:10px}.lg li{list-style:none;font-size:.88rem}.lg ul{margin:0;padding:0}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.9rem}th{text-align:left;color:var(--mut);font-weight:500;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.pill{border-radius:99px;padding:2px 9px;font-size:.76rem;background:var(--soft)}.p-Aktif,.p-Selesai,.p-Baik,.p-Berjalan,.p-Aman{background:#cfe8d5;color:#124026}.p-Tinggi,.p-Berhenti,.p-Perlu,.p-Terancam{background:#f3d3c9;color:#6a2415}.p-Musiman,.p-Terencana,.p-Direncanakan,.p-Sedang,.p-Proses,.p-Rentan{background:#f4e3b8;color:#5a3d00}
+.pg{height:7px;background:var(--soft);border-radius:9px;min-width:70px}.pg i{display:block;height:100%;background:var(--acc);border-radius:9px}
+.tools{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}.tools input,.tools select{padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);width:min(520px,92vw);padding:22px}dialog::backdrop{background:#0008}
+label{display:block;margin:10px 0 3px;font-size:.84rem;color:var(--mut)}dialog input,dialog select,textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.row{display:flex;gap:8px;justify-content:end;margin-top:16px}
+.art{cursor:pointer;text-align:left;width:100%}.art small{color:var(--acc);font-weight:600}.art p{color:var(--mut);margin:6px 0 0}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 18px;border-radius:99px;display:none;z-index:9}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cal b{font-size:.75rem;color:var(--mut);text-align:center}.cal span{min-height:58px;border:1px solid var(--line);border-radius:6px;padding:3px;font-size:.78rem;overflow:hidden}.cal .td{border-color:var(--acc)}.hero>.hv{padding:0;position:relative;min-height:250px}.hv svg,.hv .ph{position:absolute;inset:0;width:100%;height:100%;min-height:0;object-fit:cover}.cal em{display:block;font-style:normal;background:var(--soft);border-radius:4px;padding:0 4px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.7rem}
+@media print{aside,.top,.tools,.btn,.note{display:none!important}body{display:block}}
+@media(max-width:820px){body{display:block}aside{width:auto;height:auto;position:static;display:flex;gap:6px;overflow-x:auto;padding:10px;align-items:center}aside p,.logo small{display:none}nav{display:flex;gap:4px}nav a{white-space:nowrap}.logo{padding:0 8px}main{padding:16px}.hero{grid-template-columns:1fr}.hero svg{min-height:130px}}
+@media(prefers-reduced-motion:no-preference){.card{transition:border-color .15s}.card:hover{border-color:var(--pri)}}
+</style>
+</head>
+<body>
+<aside>
+<div class="logo">rimba<small>Sistem Informasi Hutan</small></div>
+<p>MENU UTAMA</p><nav id="n1"></nav>
+<p>SUMBER DAYA</p><nav id="n2"></nav>
+</aside>
+<main id="main" tabindex="-1">
+<div class="top"><input id="q" type="search" placeholder="Cari komoditas, kawasan, kegiatan, tugas, pustaka…" aria-label="Pencarian global"><div id="res" hidden></div><button class="btn g" id="th" aria-label="Ganti tema">Tema</button></div>
+<div id="v"></div>
+</main>
+<dialog id="dlg"></dialog><div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),KEY='rimba-v2',MO=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const R=n=>'Rp '+Number(n).toLocaleString('id-ID'),N=n=>Number(n).toLocaleString('id-ID');
+const CAT={Madu:'#c98a12',Serat:'#1f5a3a',Pangan:'#6a9f58',Bambu:'#8a7a4a',Getah:'#a8602c'};
+const seed=()=>({
+hhbk:[['Madu hutan','Madu',128,'kg','Hutan Desa Sungai Utik',12800000,'Jan'],['Rotan alam','Serat',346,'kg','Kawasan Bukit Baka',10380000,'Mar'],['Bambu betung','Bambu',215,'batang','Hutan Desa Sumber Jaya',6450000,'Mei'],['Getah damar','Getah',182,'kg','Repong Damar Pesisir',7280000,'Jun'],['Madu kelulut','Madu',64,'kg','Hutan Desa Sungai Utik',9200000,'Agu'],['Serat nanas hutan','Serat',90,'kg','Kawasan Bukit Baka',5200000,'Sep'],['Gula aren','Pangan',210,'kg','Hutan Desa Sumber Jaya',8100000,'Okt'],['Jamur tiram hutan','Pangan',75,'kg','Repong Damar Pesisir',5475000,'Nov']].map((a,i)=>({id:'h'+i,nama:a[0],kat:a[1],prod:a[2],sat:a[3],lok:a[4],nilai:a[5],bln:a[6],st:'Aktif'})),
+kawasan:[['Hutan Desa Sungai Utik',96,'Hutan Desa','Baik','Kelompok Tani Utik'],['Kawasan Bukit Baka',82,'Hutan Kemasyarakatan','Sedang','KPH Baka'],['Hutan Desa Sumber Jaya',70,'Hutan Desa','Baik','LPHD Sumber Jaya']].map((a,i)=>({id:'k'+i,nama:a[0],luas:a[1],tipe:a[2],kondisi:a[3],kelola:a[4]})),
+program:[['Penanaman pohon endemik','Penanaman',5000,3200,'Berjalan'],['Patroli hutan bersama','Patroli',12,5,'Berjalan'],['Restorasi tepi sungai','Restorasi',20,20,'Selesai']].map((a,i)=>({id:'p'+i,nama:a[0],jenis:a[1],target:a[2],capai:a[3],st:a[4]})),
+kegiatan:[['Pelatihan panen lestari madu','2026-02-10','Sungai Utik','Selesai','Sari'],['Pemetaan batas kawasan','2026-05-18','Bukit Baka','Selesai','Budi'],['Penanaman bibit damar','2026-09-12','Pesisir','Selesai','Rina'],['Patroli bulanan Januari','2027-01-09','Sumber Jaya','Terencana','Andi'],['Lokakarya olahan bambu','2027-01-23','Sumber Jaya','Terencana','Sari'],['Pemantauan keanekaragaman hayati','2027-02-06','Bukit Baka','Berjalan','Dewi']].map((a,i)=>({id:'g'+i,nama:a[0],tgl:a[1],lok:a[2],st:a[3],pj:a[4]})),
+tugas:[['Verifikasi data produksi madu','2026-12-24','Tinggi','Proses'],['Susun laporan akhir tahun','2026-12-30','Tinggi','Belum'],['Perbarui batas kawasan di peta','2027-01-15','Sedang','Belum'],['Unggah foto kegiatan penanaman','2026-12-10','Rendah','Selesai']].map((a,i)=>({id:'t'+i,judul:a[0],due:a[1],prio:a[2],st:a[3]})),
+satwa:[['Rangkong gading','Burung',4,'2026-10-04','Bukit Baka','Terancam'],['Orangutan','Mamalia',2,'2026-09-21','Sungai Utik','Terancam'],['Lebah madu hutan','Serangga',38,'2026-11-02','Sungai Utik','Aman'],['Anggrek hutan','Tumbuhan',12,'2026-08-15','Sumber Jaya','Rentan']].map((a,i)=>({id:'s'+i,jenis:a[0],grup:a[1],jml:a[2],tgl:a[3],lok:a[4],stat:a[5]})),
+pustaka:[['Panduan','Panen madu hutan secara lestari','Ambil sebagian sarang saja dan sisakan induk serta larva. Panen di luar musim bunga puncak agar koloni pulih. Gunakan asap secukupnya dan alat yang bersih.'],['Panduan','Mengolah rotan menjadi bahan bernilai','Rotan dipotong pada batang dewasa, dibersihkan, lalu dikeringkan. Pengawetan sederhana memperpanjang umur bahan dan menaikkan harga jual.'],['Pengelolaan','Dasar perencanaan kawasan hutan desa','Mulai dari batas wilayah, pembagian zona lindung dan zona pemanfaatan, lalu aturan adat atau desa yang disepakati bersama.'],['Pelestarian','Memilih jenis pohon untuk restorasi','Utamakan jenis asli setempat, campur jenis cepat dan lambat tumbuh, dan catat tingkat hidup bibit setiap tiga bulan.'],['Pelestarian','Patroli hutan berbasis masyarakat','Patroli rutin dengan rute bergilir, pencatatan temuan, dan pelaporan ke pengelola membantu mencegah perambahan dini.'],['Pengelolaan','Menghitung nilai tambah HHBK','Bandingkan harga bahan mentah dan olahan, hitung biaya tenaga dan kemasan, lalu tentukan komoditas yang paling layak dikembangkan.']].map((a,i)=>({id:'u'+i,kat:a[0],judul:a[1],isi:a[2]}))});
+let D;try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!D)D=seed();D.satwa=D.satwa||seed().satwa;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.i);toast.i=setTimeout(()=>t.style.display='none',2200)};
+const pill=v=>`<span class="pill p-${String(v).split(' ')[0]}">${v}</span>`;
+const pct=(a,b)=>b?Math.min(100,Math.round(a/b*100)):0;
+const bar=p=>`<div class="pg"><i style="width:${p}%"></i></div>`;
+const MOS=MO;
+// skema modul: [kunci,label,tipe,opsi,format,sembunyi]
+const S={
+hhbk:{t:'Manajemen HHBK',d:'Catat hasil hutan bukan kayu dan nilainya.',f:[['nama','Nama komoditas','text'],['kat','Kategori','sel',Object.keys(CAT),v=>`<span class="dot" style="background:${CAT[v]}"></span>${v}`],['prod','Produksi','num',0,(v,r)=>N(v)+' '+r.sat],['sat','Satuan','sel',['kg','batang','liter','ikat'],0,1],['lok','Lokasi','text'],['nilai','Nilai (Rp)','num',0,R],['bln','Bulan panen','sel',MO,0,1],['st','Status','sel',['Aktif','Musiman','Berhenti'],pill]]},
+program:{t:'Program pelestarian',f:[['nama','Nama program','text'],['jenis','Jenis','sel',['Penanaman','Patroli','Restorasi','Edukasi']],['target','Target','num'],['capai','Capaian','num',0,(v,r)=>bar(pct(v,r.target))+pct(v,r.target)+'%'],['st','Status','sel',['Berjalan','Selesai','Direncanakan'],pill]]},
+kawasan:{t:'Kawasan hutan',f:[['nama','Nama kawasan','text'],['luas','Luas (ha)','num',0,v=>N(v)+' ha'],['tipe','Tipe','sel',['Hutan Desa','Hutan Adat','Hutan Kemasyarakatan','Hutan Lindung']],['kondisi','Kondisi','sel',['Baik','Sedang','Perlu pemulihan'],pill],['kelola','Pengelola','text']]},
+kegiatan:{t:'Kegiatan',f:[['nama','Nama kegiatan','text'],['tgl','Tanggal','date',0,v=>new Date(v).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})],['lok','Lokasi','text'],['st','Status','sel',['Terencana','Berjalan','Selesai'],pill],['pj','Penanggung jawab','text']]},
+tugas:{t:'Tugas',f:[['judul','Tugas','text'],['due','Tenggat','date'],['prio','Prioritas','sel',['Tinggi','Sedang','Rendah'],pill],['st','Status','sel',['Belum','Proses','Selesai'],pill]]},
+satwa:{t:'Pemantauan',f:[['jenis','Flora / fauna','text'],['grup','Kelompok','sel',['Burung','Mamalia','Reptil','Tumbuhan','Serangga']],['jml','Jumlah','num'],['tgl','Tanggal','date',0,v=>new Date(v).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})],['lok','Lokasi','text'],['stat','Status konservasi','sel',['Aman','Rentan','Terancam'],pill]]}
+};
+const Q={},F={},SO={};let CM=new Date();CM.setDate(1);
+function crud(k){
+const s=S[k],q=(Q[k]||'').toLowerCase(),fl=F[k]||'';
+let rows=D[k].filter(r=>JSON.stringify(r).toLowerCase().includes(q)&&(!fl||Object.values(r).includes(fl)));
+if(SO[k])rows.sort((a,b)=>{const[f,s]=SO[k],x=a[f],y=b[f];return(typeof x=='number'?x-y:String(x).localeCompare(String(y)))*s});
+const fs=s.f.find(x=>x[2]=='sel'&&!x[5]);const opts=fs?fs[3]:[];
+return `<div class="tools"><input data-q="${k}" value="${Q[k]||''}" placeholder="Cari di ${s.t.toLowerCase()}…" aria-label="Cari"><select data-fl="${k}"><option value="">Semua ${fs?fs[1].toLowerCase():''}</option>${opts.map(o=>`<option ${o==fl?'selected':''}>${o}</option>`).join('')}</select><button class="btn" data-add="${k}">Tambah data</button></div>
+<div class="card tw"><table><thead><tr>${k=='tugas'?'<th></th>':''}${s.f.filter(x=>!x[5]).map(x=>`<th><button class="btn g s" style="border:0;padding:0;font-weight:500;color:var(--mut)" data-so="${k}:${x[0]}">${x[1]}${SO[k]&&SO[k][0]==x[0]?(SO[k][1]>0?' ▲':' ▼'):''}</button></th>`).join('')}<th></th></tr></thead><tbody>${rows.map(r=>`<tr>${k=='tugas'?`<td><input type="checkbox" data-tg="${r.id}" ${r.st=='Selesai'?'checked':''} aria-label="Selesai"></td>`:''}${s.f.filter(x=>!x[5]).map(x=>`<td>${x[4]?x[4](r[x[0]],r):r[x[0]]}</td>`).join('')}<td style="white-space:nowrap"><button class="btn g s" data-ed="${k}:${r.id}">Ubah</button> <button class="btn g s" data-del="${k}:${r.id}">Hapus</button></td></tr>`).join('')||`<tr><td colspan="9">Belum ada data. Pilih “Tambah data” untuk memulai.</td></tr>`}</tbody></table></div>`}
+const head=(t,d,x='')=>`<div class="hd"><div><h1>${t}</h1><p>${d}</p></div>${x}</div>`;
+const total=()=>D.hhbk.reduce((a,r)=>a+Number(r.nilai),0);
+const od=()=>D.tugas.filter(t=>t.st!='Selesai'&&t.due<new Date().toISOString().slice(0,10)).length;
+const peta=()=>`<div class="card" style="margin-bottom:14px"><h3>Peta skematis kawasan <span class="new">baru</span></h3><p style="color:var(--mut);margin:4px 0 10px">Luas kotak mengikuti luas kawasan. Warna menunjukkan kondisi.</p><div style="display:flex;gap:6px;flex-wrap:wrap">${D.kawasan.map(r=>`<div class="p-${r.kondisi.split(' ')[0]}" style="flex:${r.luas} 1 ${Math.max(110,r.luas*2)}px;min-height:110px;border-radius:10px;padding:10px"><b>${r.nama}</b><br>${N(r.luas)} ha · ${r.tipe}</div>`).join('')}</div></div>`;
+const nt=()=>{const g=i=>Number((document.getElementById(i)||{}).value||0),e=$('#nr');if(!e)return;const d=(g('no')-g('nm')-g('nb'))*g('nj');e.textContent=(d>=0?'Tambahan keuntungan ±':'Rugi ±')+R(Math.abs(d))+' dibanding menjual bahan mentah.'};
+const cal=()=>{const y=CM.getFullYear(),m=CM.getMonth(),f=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate(),td=new Date().toISOString().slice(0,10);let c=['Min','Sen','Sel','Rab','Kam','Jum','Sab'].map(d=>`<b>${d}</b>`).join('');for(let i=0;i<f;i++)c+='<span></span>';for(let d=1;d<=n;d++){const ds=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;c+=`<span class="${ds==td?'td':''}">${d}${D.kegiatan.filter(g=>g.tgl==ds).map(g=>`<em title="${g.nama}">${g.nama}</em>`).join('')}</span>`}return `<div class="card" style="margin-bottom:14px"><div class="hd" style="margin:0 0 10px"><h3>Kalender ${MO[m]} ${y}</h3><div><button class="btn g s" data-cm="-1">Sebelumnya</button> <button class="btn g s" data-cm="1">Berikutnya</button></div></div><div class="cal">${c}</div></div>`};
+const kat=()=>{const o={};D.hhbk.forEach(r=>o[r.kat]=(o[r.kat]||0)+1);return o};
+const today=new Date().toISOString().slice(0,10);
+const V={
+ringkasan(){
+const m=MO.map((_,i)=>D.hhbk.filter(r=>r.bln==MO[i]).reduce((a,r)=>a+Number(r.nilai),0)),mx=Math.max(...m,1),ks=kat(),n=D.hhbk.length;
+let acc=0;const cg=Object.entries(ks).map(([c,v])=>{const a=acc/n*100;acc+=v;return `${CAT[c]||'#888'} ${a}% ${acc/n*100}%`}).join(',');
+const ag=D.kegiatan.filter(g=>g.st!='Selesai'&&g.tgl>=today).sort((a,b)=>a.tgl.localeCompare(b.tgl)).slice(0,4);
+const tg=D.tugas.filter(t=>t.st!='Selesai').sort((a,b)=>a.due.localeCompare(b.due)).slice(0,4);
+return `<div class="hd"><div><h1>Ringkasan</h1><p>Satu pandangan untuk pengelolaan hutan yang lebih baik. ${new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}</p></div><button class="btn" data-add="hhbk">Tambah data</button></div>
+<div class="note"><b>Mode pratinjau.</b> Data ilustrasi untuk menjelajahi fitur, bukan data lapangan. Perubahan Anda tersimpan di peramban ini.</div>
+<section class="hero"><div><h2>Hutan terjaga. Manfaat berkelanjutan.</h2><p>Kelola potensi hutan, pantau upaya pelestarian, dan bangun masa depan yang lebih hijau.</p><p><a class="btn" style="display:inline-block;background:var(--acc);color:#1b1200;text-decoration:none" href="#pustaka">Jelajahi pustaka hutan</a></p></div>
+<div class="hv"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Pemandangan hutan tropis saat pagi dengan sungai dan pegunungan"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb9d0"/><stop offset=".65" stop-color="#f6e3b0"/></linearGradient><radialGradient id="sn"><stop offset="0" stop-color="#fff6d0"/><stop offset="1" stop-color="#fff6d0" stop-opacity="0"/></radialGradient></defs><rect width="400" height="300" fill="url(#sk)"/><circle cx="290" cy="105" r="75" fill="url(#sn)"/><circle cx="290" cy="105" r="22" fill="#fff3c4"/><path d="M290 105L110 300H210Z" fill="#fff" opacity=".12"/><path d="M290 105L230 300H300Z" fill="#fff" opacity=".1"/><path d="M0 170L60 105L110 150L170 80L240 155L300 115L360 150L400 125V300H0Z" fill="#6f9fae" opacity=".75"/><path d="M0 195L80 145L150 182L230 135L320 188L400 155V300H0Z" fill="#4f8a7a"/><ellipse cx="200" cy="198" rx="260" ry="13" fill="#fff" opacity=".28"/><path d="M0 220Q100 178 200 212T400 192V300H0Z" fill="#3b7a55"/><path d="M150 300Q185 255 205 226Q228 255 275 300Z" fill="#9fd0dc" opacity=".9"/><g fill="#2d6b46">${[8,40,75,112,150,255,292,330,368,395].map((x,i)=>`<path d="M${x} ${178+(i%3)*8}L${x-13} ${224+(i%2)*6}H${x+13}Z"/>`).join('')}</g><g fill="#143d28">${[22,360,392].map((x,i)=>`<circle cx="${x}" cy="${262-i*6}" r="${34-i*4}"/><rect x="${x-4}" y="${262-i*6}" width="8" height="50"/>`).join('')}<path d="M0 300V284Q40 272 90 290T200 288T320 292T400 284V300Z"/></g><g fill="none" stroke="#2b4a3a" stroke-width="1.6" stroke-linecap="round"><path d="M60 62q6-8 12 0q6-8 12 0"/><path d="M98 48q5-7 10 0q5-7 10 0"/><path d="M130 74q4-6 8 0q4-6 8 0"/></g></svg><img class="ph" src="hutan.jpg" alt="Foto hutan" onerror="this.remove()"></div></section>
+<div class="grid g4"><div class="card stat"><b>${n}</b><span>Catatan HHBK · ${Object.keys(ks).length} jenis hasil hutan</span></div><div class="card stat"><b>${N(D.kawasan.reduce((a,r)=>a+Number(r.luas),0))} ha</b><span>Kawasan terkelola · ${D.kawasan.length} kawasan</span></div><div class="card stat"><b>${D.program.length}</b><span>Program pelestarian · ${D.program.filter(p=>p.st=='Berjalan').length} berjalan</span></div><div class="card stat"><b>${D.kegiatan.length}</b><span>Kegiatan · ${D.kegiatan.filter(p=>p.st=='Selesai').length} selesai</span></div></div>
+<div class="grid g2" style="margin-top:14px"><div class="card"><h3>Perkembangan hasil hutan</h3><p style="color:var(--mut);margin:4px 0">Nilai HHBK per bulan · <b>${R(total())}</b> total</p><div class="bars">${m.map((v,i)=>`<div title="${R(v)}"><i style="height:${v/mx*100}%"></i>${MO[i]}</div>`).join('')}</div></div>
+<div class="card"><h3>Komposisi HHBK</h3><div class="lg"><div class="donut" style="background:conic-gradient(${cg||'#ccc 0 100%'})"></div><ul>${Object.entries(ks).map(([c,v])=>`<li><span class="dot" style="background:${CAT[c]||'#888'}"></span>${c} ${(v/n*100).toLocaleString('id-ID')}%</li>`).join('')}</ul></div></div></div>
+<div class="grid g2" style="margin-top:14px"><div class="card"><div class="hd" style="margin:0 0 8px"><h3>HHBK terbaru</h3><a href="#hhbk">Lihat semua</a></div><div class="tw"><table>${D.hhbk.slice(-4).reverse().map(r=>`<tr><td><b>${r.nama}</b><br><small>${r.kat}</small></td><td>${N(r.prod)} ${r.sat}</td><td>${r.lok}</td><td>${pill(r.st)}</td></tr>`).join('')}</table></div></div>
+<div class="card"><h3>Agenda kegiatan</h3><p style="color:var(--mut);margin:4px 0 8px">Langkah kecil, dampak berarti</p>${ag.map(g=>`<p style="margin:6px 0"><b>${S.kegiatan.f[1][4](g.tgl)}</b> · ${g.nama}</p>`).join('')||'<p>Belum ada agenda mendatang.</p>'}<a href="#kegiatan">Kelola kegiatan</a><h3 style="margin-top:16px">Tugas terdekat</h3>${tg.map(t=>`<p style="margin:6px 0">${t.due<today?'<span class="pill p-Tinggi">Lewat</span> ':''}${t.judul} <small>(${S.kegiatan.f[1][4](t.due)})</small></p>`).join('')||'<p>Semua tugas selesai.</p>'}<a href="#tugas">Lihat tugas</a></div></div>`},
+hhbk:()=>head('Manajemen HHBK','Catat hasil hutan bukan kayu: produksi, lokasi, dan nilainya.')+crud('hhbk')+`<div class="card" style="margin-top:14px"><h3>Kalkulator nilai tambah <span class="new">baru</span></h3><p style="color:var(--mut)">Bandingkan menjual bahan mentah dengan hasil olahan (rupiah).</p><div class="grid g4">${[['nm','Harga mentah / unit',20000],['no','Harga olahan / unit',35000],['nb','Biaya olah / unit',6000],['nj','Jumlah unit',100]].map(x=>`<div><label for="${x[0]}">${x[1]}</label><input class="nt" id="${x[0]}" type="number" value="${x[2]}" style="width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg)"></div>`).join('')}</div><p id="nr" style="font-weight:600"></p></div>`,
+lestari(){
+const ha=D.kawasan.reduce((a,r)=>a+Number(r.luas),0);
+return head('Hutan Lestari','Pantau program penanaman, patroli, dan restorasi.')+crud('program')+`<div class="card" style="margin-top:14px"><h3>Perkiraan simpanan karbon <span class="new">baru</span></h3><p style="color:var(--mut)">Perhitungan kasar untuk gambaran awal, bukan pengukuran resmi. Asumsi: ±200 ton karbon per hektare hutan tropis.</p><label for="ha">Luas hutan (ha)</label><input id="ha" type="number" value="${ha}" style="max-width:200px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg)"><p id="co">Setara ±${N(ha*200*3.67)} ton CO₂ tersimpan.</p></div>`},
+kawasan(){const ha=D.kawasan.reduce((a,r)=>a+Number(r.luas),0);return head('Pengelolaan Hutan','Data kawasan, luas, kondisi, dan pengelola.')+`<div class="grid g4" style="margin-bottom:14px">${['Baik','Sedang','Perlu pemulihan'].map(c=>{const l=D.kawasan.filter(r=>r.kondisi==c).reduce((a,r)=>a+Number(r.luas),0);return `<div class="card stat"><b>${N(l)} ha</b><span>${c} · ${pct(l,ha)}% dari ${N(ha)} ha</span>${bar(pct(l,ha))}</div>`}).join('')}</div>`+peta()+crud('kawasan')},
+kegiatan:()=>head('Kegiatan','Jadwal dan catatan kegiatan di lapangan.')+cal()+crud('kegiatan'),
+satwa:()=>head('Pemantauan Satwa & Flora','Catat perjumpaan satwa dan tumbuhan di kawasan.')+`<div class="grid g4" style="margin-bottom:14px">${['Aman','Rentan','Terancam'].map(c=>`<div class="card stat"><b>${D.satwa.filter(r=>r.stat==c).length}</b><span>Jenis berstatus ${c.toLowerCase()}</span></div>`).join('')}</div>`+crud('satwa'),
+tugas:()=>head('Tugas','Daftar pekerjaan tim. Centang untuk menandai selesai.')+crud('tugas'),
+laporan(){
+const y=D.hhbk.length,k=kat(),rows=Object.keys(k).map(c=>{const r=D.hhbk.filter(x=>x.kat==c);return {c,n:r.length,v:r.reduce((a,x)=>a+Number(x.nilai),0)}});
+const csv='nama,kategori,produksi,satuan,lokasi,nilai,bulan,status\n'+D.hhbk.map(r=>[r.nama,r.kat,r.prod,r.sat,r.lok,r.nilai,r.bln,r.st].map(v=>`"${v}"`).join(',')).join('\n');
+const lk=Object.keys(D.hhbk.reduce((o,r)=>(o[r.lok]=1,o),{})).map(l=>[l,D.hhbk.filter(r=>r.lok==l).reduce((a,r)=>a+Number(r.nilai),0)]);
+return head('Laporan','Rekap nilai HHBK per kategori dan per lokasi.')+`<div class="grid g2"><div class="card"><h3>Per kategori</h3><table><tr><th>Kategori</th><th>Catatan</th><th>Nilai</th><th>Porsi</th></tr>${rows.map(r=>`<tr><td>${r.c}</td><td>${r.n}</td><td>${R(r.v)}</td><td>${bar(pct(r.v,total()))}</td></tr>`).join('')}<tr><th>Total</th><th>${y}</th><th>${R(total())}</th><th></th></tr></table></div>
+<div class="card"><h3>Per lokasi <span class="new">baru</span></h3><table>${lk.sort((a,b)=>b[1]-a[1]).map(l=>`<tr><td>${l[0]}</td><td>${R(l[1])}</td></tr>`).join('')}</table></div></div>
+<div class="card" style="margin-top:14px"><div class="hd" style="margin:0 0 8px"><h3>Data CSV</h3><span><button class="btn g" id="pr">Cetak</button> <button class="btn g" id="dl">Unduh CSV</button> <button class="btn" id="cp">Salin CSV</button></span></div><textarea id="csv" rows="7" readonly>${csv}</textarea></div>`},
+pustaka(){const c=F.pustaka||'';return head('Pustaka Hutan','Panduan pemanfaatan HHBK dan pengelolaan hutan yang bertanggung jawab.')+`<div class="tools"><input data-q="pustaka" value="${Q.pustaka||''}" placeholder="Cari artikel…" aria-label="Cari artikel"><select data-fl="pustaka"><option value="">Semua topik</option>${['Panduan','Pengelolaan','Pelestarian','Favorit'].map(o=>`<option ${o==c?'selected':''}>${o}</option>`).join('')}</select></div><div class="grid g2">${D.pustaka.filter(a=>(!c||a.kat==c||(c=='Favorit'&&a.fav))&&(a.judul+a.isi).toLowerCase().includes((Q.pustaka||'').toLowerCase())).map(a=>`<button class="card art" data-art="${a.id}"><small>${a.kat}</small><h3>${a.fav?'★ ':''}${a.judul}</h3><p>${a.isi.slice(0,90)}…</p></button>`).join('')}</div>`},
+pengaturan:()=>head('Pengaturan','Tema, cadangan, dan pengaturan ulang data.')+`<div class="card"><h3>Tampilan</h3><p><button class="btn g" id="th2">Ganti terang / gelap</button></p><h3 style="margin-top:14px">Cadangan data <span class="new">baru</span></h3><p style="color:var(--mut)">Salin teks berikut untuk menyimpan data. Tempel kembali lalu pilih Pulihkan.</p><textarea id="bk" rows="6">${JSON.stringify(D)}</textarea><div class="row" style="justify-content:start"><button class="btn" id="rs">Pulihkan dari teks</button><button class="btn g" id="rd">Kembalikan data awal</button></div></div>`
+};
+const NAV=[['ringkasan','Ringkasan'],['hhbk','Manajemen HHBK'],['lestari','Hutan Lestari'],['kawasan','Pengelolaan Hutan'],['kegiatan','Kegiatan'],['tugas','Tugas',1],['satwa','Pemantauan',1],['laporan','Laporan']],NAV2=[['pustaka','Pustaka Hutan'],['pengaturan','Pengaturan']];
+function go(){
+let h=location.hash.slice(1);if(!V[h])h='ringkasan';
+const f=(l,b)=>l.map(x=>`<a href="#${x[0]}" class="${x[0]==h?'on':''}">${x[1]}${x[2]?'<span class="new">baru</span>':''}${x[0]=='tugas'&&od()?'<span class="new" style="background:var(--bad);color:#fff" title="Tugas lewat tenggat">'+od()+'</span>':''}</a>`).join('');
+$('#n1').innerHTML=f(NAV);$('#n2').innerHTML=f(NAV2);$('#v').innerHTML=V[h]();nt();document.title=(h=='ringkasan'?'':NAV.concat(NAV2).find(x=>x[0]==h)[1]+' — ')+'Rimba — Sistem Informasi Hutan Lestari';
+}
+const rerender=()=>{const a=document.activeElement,id=a&&a.dataset&&(a.dataset.q||a.dataset.fl),s=a&&a.selectionStart;go();if(id){const e=document.querySelector(`[data-${a.dataset.q?'q':'fl'}="${id}"]`);if(e){e.focus();if(s!=null)try{e.setSelectionRange(s,s)}catch(x){}}}};
+function form(k,id){
+const s=S[k],r=id?D[k].find(x=>x.id==id):{};
+$('#dlg').innerHTML=`<form id="fm"><h2>${id?'Ubah':'Tambah'} ${s.t.toLowerCase()}</h2>${s.f.map(x=>`<label for="f_${x[0]}">${x[1]}</label>${x[2]=='sel'?`<select id="f_${x[0]}">${x[3].map(o=>`<option ${o==r[x[0]]?'selected':''}>${o}</option>`).join('')}</select>`:`<input id="f_${x[0]}" type="${x[2]}" value="${r[x[0]]??''}" required>`}`).join('')}<div class="row"><button type="button" class="btn g" id="cx">Batal</button><button class="btn">Simpan</button></div></form>`;
+$('#dlg').showModal();$('#cx').onclick=()=>$('#dlg').close();
+$('#fm').onsubmit=e=>{e.preventDefault();const o=id?r:{id:k[0]+Date.now()};s.f.forEach(x=>{const v=$('#f_'+x[0]).value;o[x[0]]=x[2]=='num'?Number(v):v});if(!id)D[k].push(o);save();$('#dlg').close();go();toast(id?'Perubahan disimpan':'Data ditambahkan')};
+}
+document.addEventListener('click',e=>{
+const t=e.target.closest('button,input[data-tg]');if(!t)return;const d=t.dataset;
+if(d.cm){CM.setMonth(CM.getMonth()+Number(d.cm));go()}
+else if(d.fav){const a=D.pustaka.find(x=>x.id==d.fav);a.fav=!a.fav;save();$('#dlg').close();go();toast(a.fav?'Disimpan ke favorit':'Dihapus dari favorit')}
+else if(d.so){const[k,f]=d.so.split(':');SO[k]=SO[k]&&SO[k][0]==f?[f,-SO[k][1]]:[f,1];go()}
+else if(d.add)form(d.add);
+else if(d.ed){const[k,i]=d.ed.split(':');form(k,i)}
+else if(d.del){const[k,i]=d.del.split(':');D[k]=D[k].filter(x=>x.id!=i);save();go();toast('Data dihapus')}
+else if(d.tg){const r=D.tugas.find(x=>x.id==d.tg);r.st=t.checked?'Selesai':'Belum';save();go()}
+else if(d.art){const a=D.pustaka.find(x=>x.id==d.art);$('#dlg').innerHTML=`<small>${a.kat}</small><h2>${a.judul}</h2><p>${a.isi}</p><div class="row"><button class="btn g" data-fav="${a.id}">${a.fav?'Hapus favorit':'Simpan favorit'}</button><button class="btn" id="cx">Tutup</button></div>`;$('#dlg').showModal();$('#cx').onclick=()=>$('#dlg').close()}
+else if(t.id=='cp'){$('#csv').select();try{navigator.clipboard.writeText($('#csv').value).then(()=>toast('CSV disalin'),()=>toast('Teks sudah dipilih, tekan salin manual'))}catch(x){toast('Teks sudah dipilih, tekan salin manual')}}
+else if(t.id=='pr')window.print();
+else if(t.id=='dl'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('#csv').value],{type:'text/csv'}));a.download='rimba-hhbk.csv';a.click()}
+else if(t.id=='th2')$('#th').click();
+else if(t.id=='rd'){D=seed();save();go();toast('Data awal dipulihkan')}
+else if(t.id=='rs'){try{const n=JSON.parse($('#bk').value);if(!n.hhbk)throw 0;D=n;D.satwa=D.satwa||[];save();go();toast('Data dipulihkan')}catch(x){toast('Teks cadangan tidak valid')}}
+});
+document.addEventListener('input',e=>{const d=e.target.dataset;if(d.q){Q[d.q]=e.target.value;rerender()}if(e.target.classList.contains('nt'))nt();if(e.target.id=='ha')$('#co').textContent='Setara ±'+N(e.target.value*200*3.67)+' ton CO₂ tersimpan.'});
+document.addEventListener('change',e=>{const d=e.target.dataset;if(d.fl){F[d.fl]=e.target.value;rerender()}});
+$('#th').onclick=()=>{const r=document.documentElement,dk=getComputedStyle(r).colorScheme.includes('dark')||r.dataset.theme=='dark';r.dataset.theme=dk?'light':'dark'};
+$('#q').oninput=e=>{
+const q=e.target.value.toLowerCase().trim(),o=[];
+if(q){D.hhbk.forEach(r=>r.nama.toLowerCase().includes(q)&&o.push(['hhbk',r.nama,'HHBK · '+r.lok]));D.kawasan.forEach(r=>r.nama.toLowerCase().includes(q)&&o.push(['kawasan',r.nama,'Kawasan']));D.kegiatan.forEach(r=>r.nama.toLowerCase().includes(q)&&o.push(['kegiatan',r.nama,'Kegiatan']));D.tugas.forEach(r=>r.judul.toLowerCase().includes(q)&&o.push(['tugas',r.judul,'Tugas']));D.pustaka.forEach(r=>r.judul.toLowerCase().includes(q)&&o.push(['pustaka',r.judul,'Pustaka']));D.satwa.forEach(r=>r.jenis.toLowerCase().includes(q)&&o.push(['satwa',r.jenis,'Pemantauan · '+r.lok]))}
+$('#res').hidden=!q;$('#res').innerHTML=o.slice(0,8).map(x=>`<a href="#${x[0]}">${x[1]}<br><small>${x[2]}</small></a>`).join('')||'<a>Tidak ada hasil. Coba kata kunci lain.</a>'};
+$('#res').onclick=()=>{$('#res').hidden=true;$('#q').value=''};
+addEventListener('hashchange',go);go();
+</script>
+</body>
+</html>
